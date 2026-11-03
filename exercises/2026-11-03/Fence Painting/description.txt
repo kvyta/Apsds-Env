@@ -1,0 +1,25 @@
+<h3>Adapted from USACO 2015 December Bronze #1</h3>
+
+<p>Farmer John wants to repaint a one-dimensional fence, which is represented as a number line. He tells Bessie to help him paint the segment from point <code>a</code> to point <code>b</code>, but Bessie misreads the instructions and paints the segment from <code>c</code> to <code>d</code> as well! The two segments may overlap fully, partly, or not at all.</p>
+<h3>Given (in the grey header)</h3>
+<p><code>a</code>, <code>b</code>: the first segment, from <code>a</code> to <code>b</code> (0 &le; a &lt; b &le; 100)</p>
+<p><code>c</code>, <code>d</code>: the second segment, from <code>c</code> to <code>d</code> (0 &le; c &lt; d &le; 100)</p>
+
+<h3>Task</h3>
+<p><code>print()</code> the total length of fence that is covered by paint.</p>
+
+<h3>Sample</h3>
+<div class="samples">
+  <div>
+    <strong>Header</strong>
+    <pre>a = 7
+b = 10
+c = 4
+d = 8</pre>
+  </div>
+  <div>
+    <strong>Output</strong>
+    <pre>6</pre>
+  </div>
+</div>
+<p class="muted small">The fence is painted from 4 to 10, which is 6 feet. The part from 7 to 8 was painted twice, but it still counts once.<br>Hint: Watch out for coats that don't overlap at all, and for coats that just touch.<br></p>
