@@ -17,4 +17,4 @@
     <pre>18</pre>
   </div>
 </div>
-<p class="muted small">This is (3 * 4) + (12 / 2) = 12 + 6 = 18.<br>Hint: read the list from right to left. Numbers go onto a list (a stack); when you meet an operator, take the last two numbers off it, combine them, and put the result back. Mind the order for <code>-</code>, <code>/</code> and <code>^</code>. Use <code>//</code> for division so the result stays an integer, and <code>**</code> for powers.</p>
+<p class="muted small">This is (3 * 4) + (12 / 2) = 12 + 6 = 18.<br>Hint: use <code>//</code> for division so the result stays an integer, and <code>**</code> for powers.</p>
