@@ -1,6 +1,12 @@
 {
   "dates": [
     {
+      "name": "2026-12-01",
+      "exercises": [
+        "Prefix Notation"
+      ]
+    },
+    {
       "name": "2026-11-03",
       "exercises": [
         "Fence Painting"
