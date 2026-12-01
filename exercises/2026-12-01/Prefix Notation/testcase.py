@@ -1,24 +1,11 @@
-NUM_CASES = 10
+NUM_CASES = 12
 TIME_LIMIT = 5
 
-OPS = ["+", "-", "*", "/", "^"]
+LIMIT = 10 ** 6
 
 
-def build(rng, depth):
-    """Return (prefix_tokens, value) for a random expression, or None if invalid."""
-    if depth == 0 or rng.random() < 0.25:
-        n = rng.randint(0, 20)
-        return [n], n
-    op = rng.choice(OPS)
-    left = build(rng, depth - 1)
-    if op == "^":
-        e = rng.randint(0, 3)
-        right = ([e], e)
-    else:
-        right = build(rng, depth - 1)
-    if left is None or right is None:
-        return None
-    lv, rv = left[1], right[1]
+def apply(op, lv, rv):
+    """Value of (lv op rv), or None if it breaks the rules in the description."""
     if op == "+":
         val = lv + rv
     elif op == "-":
@@ -33,27 +20,78 @@ def build(rng, depth):
         if rv < 0 or rv > 3 or abs(lv) > 100:
             return None
         val = lv ** rv
-    if abs(val) > 10 ** 6:
-        return None
-    return [op] + left[0] + right[0], val
+    return val if abs(val) <= LIMIT else None
+
+
+def build(rng, size):
+    """Random valid prefix expression with exactly `size` items (size must be odd).
+
+    A prefix expression is valid when it reduces to one value if you read it from
+    right to left with a stack. So we build it that way: write the items in reverse
+    order while tracking the stack of values, then reverse the list at the end.
+    No recursion, so it also works for big expressions.
+    """
+    out = []          # items, in reverse order
+    vals = []         # the stack of values
+    left = size       # items still to write
+    while left > 0:
+        k = len(vals)
+        if left == k - 1:                                   # only operators can still fit
+            kind = "op"
+        else:
+            kinds = []
+            if left - 1 >= k:
+                kinds.append(("push", 0.34))
+            if left - 3 >= k:
+                kinds.append(("pow", 0.08))                 # ^ base exponent
+            if left - 5 >= k:
+                kinds.append(("div", 0.08))                 # / * q d d
+            if k >= 2:
+                kinds.append(("op", 0.50))
+            r = rng.random() * sum(w for _, w in kinds)
+            for kind, w in kinds:
+                r -= w
+                if r < 0:
+                    break
+        if kind == "push":
+            n = rng.randint(0, 20)
+            out.append(n)
+            vals.append(n)
+            left -= 1
+        elif kind == "pow":
+            base, e = rng.randint(0, 20), rng.randint(0, 3)
+            out.extend([e, base, "^"])
+            vals.append(base ** e)
+            left -= 3
+        elif kind == "div":
+            q, d = rng.randint(0, 20), rng.randint(1, 20)
+            out.extend([d, d, q, "*", "/"])
+            vals.append(q)
+            left -= 5
+        else:
+            a, b = vals[-1], vals[-2]                       # left and right side
+            ops = ["+", "-", "*", "/", "^"]
+            rng.shuffle(ops)
+            for op in ops:
+                val = apply(op, a, b)
+                if val is not None:                         # + or - always works
+                    break
+            out.append(op)
+            vals.pop()
+            vals.pop()
+            vals.append(val)
+            left -= 1
+    out.reverse()
+    return out
 
 
 def generate(case, rng):
-    fixed = {
-        1: ["+", "*", 3, 4, "/", 12, 2],    # sample
-        2: [7],                              # just a number
-        3: ["-", 10, 3],                     # order matters for -
-        4: ["/", 20, 4],                     # order matters for /
-        5: ["^", 2, 5],                      # power
-        6: ["-", "^", 2, 3, "*", 3, "-", 9, 4],
-    }
-    if case in fixed:
-        tokens = fixed[case]
+    if case == 1:
+        tokens = ["+", "*", 3, 4, "/", 12, 2]               # sample (7 items)
+    elif case <= 10:
+        tokens = build(rng, 7 + 2 * (case - 1))             # 9, 11, 13, ... 25 items
+    elif case == 11:
+        tokens = build(rng, 99)                             # about 100 items
     else:
-        depth = 2 if case <= 7 else 3 if case <= 9 else 4
-        while True:
-            res = build(rng, depth)
-            if res is not None and 3 <= len(res[0]) <= 25:
-                tokens = res[0]
-                break
+        tokens = build(rng, 999)                            # about 1000 items
     return "expression = " + repr(tokens).replace("'", '"')
