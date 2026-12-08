@@ -1,0 +1,24 @@
+<p>Farmer John has a conveyor belt of boxes. Each box either holds a hay bale (<code>1</code>) or is empty (<code>0</code>), so the belt can be written as a string like <code>"011010"</code>. However, Bessie the cow has taken over the controls! In front of her are five buttons:</p>
+<table>
+  <tr><th>Button</th><th>Description</th><th><code>"110011"</code></th></tr>
+  <tr><td><code>NOT</code></td><td>Every box flips: full boxes empty and empty boxes become full.</td><td><code>"001100"</code></td></tr>
+  <tr><td><code>RSHFT</code></td><td>Every box moves right. The rightmost box is destroyed, and an empty box comes in on the left.</td><td><code>"011001"</code></td></tr>
+  <tr><td><code>LSHFT</code></td><td>Every box moves left. The leftmost box is destroyed, and an empty box comes in on the right.</td><td><code>"100110"</code></td></tr>
+  <tr><td><code>RCIRC</code></td><td>Every box moves right, and the rightmost box wraps around to the left end.</td><td><code>"111001"</code></td></tr>
+  <tr><td><code>LCIRC</code></td><td>Every box moves left, and the leftmost box wraps around to the right end.</td><td><code>"100111"</code></td></tr>
+</table>
+<p>Bessie presses many buttons many times. After <em>each</em> button, how many hay bales are on the belt?</p>
+<h3>Given</h3>
+<p><code>belt</code>: a string of <code>0</code>s and <code>1</code>s, the starting belt (1 to 100 boxes).</p>
+<p><code>bessy</code>: a list of the buttons that Bessie presses, in order (1 to 200 presses).</p>
+<h3>Task</h3>
+<p>After every press, <code>print()</code> the number of <code>1</code>s on the belt.</p>
+<h3>Sample</h3>
+<div class="samples">
+  <div><strong>Header</strong><pre>belt = "011010"
+bessy = ["NOT", "RSHFT", "RSHFT", "LCIRC"]</pre></div>
+  <div><strong>Output</strong><pre>3
+2
+2
+2</pre></div>
+</div>

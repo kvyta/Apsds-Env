@@ -1,0 +1,15 @@
+<p>Look at every 5-digit number (from 10,000 to 99,999, inclusive) whose only prime factors are <code>a</code> and <code>b</code>. In other words, numbers that can be written as <code>a<sup>n</sup> &times; b<sup>m</sup></code>, where <code>n</code> and <code>m</code> are whole numbers that can be 0 or more. Across all of those numbers, how many times does the digit <code>k</code> show up?</p>
+<p>For example, with 13 and 19 there are exactly four such 5-digit numbers: 28561, 41743, 61009 and 89167. Among them the digit 0 shows up 2 times, the digit 1 shows up 4 times, and so on.</p>
+<h3>Given (in the grey header)</h3>
+<p><code>a</code>, <code>b</code>: two different prime numbers</p>
+<p><code>k</code>: the digit to count (1 to 9)</p>
+<h3>Task</h3>
+<p><code>print()</code> the total number of times the digit <code>k</code> appears in all of those 5-digit numbers.</p>
+<h3>Sample</h3>
+<div class="samples">
+  <div><strong>Header</strong><pre>a = 5
+b = 13
+k = 6</pre></div>
+  <div><strong>Output</strong><pre>3</pre></div>
+</div>
+<p class="muted small">Using <code>str(number)</code> lets you loop over the digits.<br>Source: ACSL 1996&ndash;97 All-Star Contest, Digit Count (Junior / Intermediate).</p>

@@ -1,8 +1,10 @@
 {
   "dates": [
     {
-      "name": "2026-12-01",
+      "name": "2026-12-08",
       "exercises": [
+        "Conveyor Belt",
+        "Digit Count",
         "Prefix Notation"
       ]
     },
